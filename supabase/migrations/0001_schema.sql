@@ -72,7 +72,6 @@ end $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
-
 -- Row Level Security
 alter table public.profiles enable row level security;
 alter table public.admin_users enable row level security;
@@ -94,4 +93,17 @@ create policy "own saved all" on public.saved_opportunities
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 -- Public content: signed-in users read published rows
-create policy "read p
+create policy "read published paths" on public.career_paths
+  for select to authenticated using (published);
+create policy "read published opportunities" on public.opportunities
+  for select to authenticated using (published);
+create policy "read active rules" on public.scoring_rules
+  for select to authenticated using (active);
+
+-- Admins manage all content
+create policy "admin paths" on public.career_paths
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin opportunities" on public.opportunities
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin rules" on public.scoring_rules
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
