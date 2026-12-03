@@ -1,7 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
-import { CareerCard, type Career } from "@/components/career-card";
 
 export const metadata = { title: "Careers" };
+
+type Path = { id: string; title: string; summary: string };
+type Rule = { interest: string; career_path_id: string; weight: number };
 
 export default async function CareersPage() {
   const supabase = await createClient();
@@ -11,22 +13,38 @@ export default async function CareersPage() {
 
   let interests: string[] = [];
   if (user) {
-    const { data: profile } = await supabase
+    const { data: p } = await supabase
       .from("profiles")
       .select("interests")
       .eq("id", user.id)
       .single();
-    interests = profile?.interests ?? [];
+    interests = p?.interests ?? [];
   }
 
-  const { data } = await supabase.from("careers").select("*");
-  const careers = (data ?? []) as Career[];
+  const { data: paths } = await supabase
+    .from("career_paths")
+    .select("id, title, summary")
+    .eq("published", true);
+  const { data: rules } = await supabase
+    .from("scoring_rules")
+    .select("interest, career_path_id, weight")
+    .eq("active", true);
 
-  const sorted = [...careers].sort((a, b) => {
-    const am = interests.includes(a.interest) ? 0 : 1;
-    const bm = interests.includes(b.interest) ? 0 : 1;
-    return am - bm || a.title.localeCompare(b.title);
-  });
+  const score = new Map<string, number>();
+  for (const r of (rules ?? []) as Rule[]) {
+    if (interests.includes(r.interest)) {
+      score.set(
+        r.career_path_id,
+        (score.get(r.career_path_id) ?? 0) + r.weight
+      );
+    }
+  }
+
+  const list = ((paths ?? []) as Path[]).sort(
+    (a, b) =>
+      (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0) ||
+      a.title.localeCompare(b.title)
+  );
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
@@ -34,15 +52,24 @@ export default async function CareersPage() {
       <p className="mt-2 text-ink-300">
         {interests.length > 0
           ? "Paths that match your interests appear first."
-          : "Sign in and save your interests to see matches first."}
+          : "Save your interests in your profile to see matches first."}
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {sorted.map((c) => (
-          <CareerCard
+        {list.map((c) => (
+          <div
             key={c.id}
-            career={c}
-            matched={interests.includes(c.interest)}
-          />
+            className="rounded-xl border border-ink-700 bg-ink-900 p-5"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-lg font-semibold">{c.title}</h2>
+              {(score.get(c.id) ?? 0) > 0 && (
+                <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-xs text-brand-300">
+                  Matches you
+                </span>
+              )}
+            </div>
+            <p className="mt-2 text-sm text-ink-300">{c.summary}</p>
+          </div>
         ))}
       </div>
     </div>
