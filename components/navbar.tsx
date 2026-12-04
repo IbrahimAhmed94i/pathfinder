@@ -20,7 +20,23 @@ export async function Navbar() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const links = user ? [...publicLinks, ...memberLinks] : publicLinks;
+  let isAdmin = false;
+  if (user) {
+    const { data: admin } = await supabase
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    isAdmin = !!admin;
+  }
+
+  const links = user
+    ? [
+        ...publicLinks,
+        ...memberLinks,
+        ...(isAdmin ? [{ href: "/admin", label: "Admin" }] : []),
+      ]
+    : publicLinks;
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-800 bg-ink-950/80 backdrop-blur">
@@ -42,54 +58,4 @@ export async function Navbar() {
           {user ? (
             <form action={logout}>
               <Button type="submit" variant="secondary">
-                Sign out
-              </Button>
-            </form>
-          ) : (
-            <>
-              <Link href="/login" className={buttonStyles("ghost")}>
-                Sign in
-              </Link>
-              <Link href="/signup" className={buttonStyles("primary")}>
-                Get started
-              </Link>
-            </>
-          )}
-        </div>
-
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded-lg p-2 hover:bg-ink-800">
-            <Menu className="h-6 w-6" />
-          </summary>
-          <div className="absolute right-0 mt-2 flex w-56 flex-col gap-1 rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-xl">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={buttonStyles("ghost", "justify-start")}
-              >
-                {l.label}
-              </Link>
-            ))}
-            {user ? (
-              <form action={logout}>
-                <Button type="submit" variant="secondary" className="w-full">
-                  Sign out
-                </Button>
-              </form>
-            ) : (
-              <>
-                <Link href="/login" className={buttonStyles("ghost", "justify-start")}>
-                  Sign in
-                </Link>
-                <Link href="/signup" className={buttonStyles("primary")}>
-                  Get started
-                </Link>
-              </>
-            )}
-          </div>
-        </details>
-      </nav>
-    </header>
-  );
-                                        }
+                Sig
