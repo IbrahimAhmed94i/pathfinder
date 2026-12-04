@@ -58,4 +58,57 @@ export async function Navbar() {
           {user ? (
             <form action={logout}>
               <Button type="submit" variant="secondary">
-                Sig
+                Sign out
+              </Button>
+            </form>
+          ) : (
+            <>
+              <Link href="/login" className={buttonStyles("ghost")}>
+                Sign in
+              </Link>
+              <Link href="/signup" className={buttonStyles("primary")}>
+                Get started
+              </Link>
+            </>
+          )}
+        </div>
+
+        <details className="relative md:hidden">
+          <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-ink-700 [&::-webkit-details-marker]:hidden">
+            <Menu className="h-5 w-5" />
+            <span className="sr-only">Menu</span>
+          </summary>
+          <div className="absolute right-0 mt-2 w-56 rounded-xl border border-ink-700 bg-ink-900 p-2 shadow-xl">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="block rounded-lg px-3 py-2 text-sm hover:bg-ink-800"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <div className="mt-2 flex flex-col gap-2 border-t border-ink-800 pt-2">
+              {user ? (
+                <form action={logout}>
+                  <Button type="submit" variant="secondary">
+                    Sign out
+                  </Button>
+                </form>
+              ) : (
+                <>
+                  <Link href="/login" className={buttonStyles("ghost")}>
+                    Sign in
+                  </Link>
+                  <Link href="/signup" className={buttonStyles("primary")}>
+                    Get started
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        </details>
+      </nav>
+    </header>
+  );
+}
