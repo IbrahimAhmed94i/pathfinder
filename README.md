@@ -121,10 +121,22 @@ supabase/       Database migrations
 - Every screen was tested on a phone
 - The Supabase Security Advisor reports no issues
 
+## Tests
+
+The recommendation logic is covered by automated tests (Vitest) in `lib/recommendations.test.ts`. They check that:
+
+- Weights of matching rules are added up and career paths are ranked by total
+- The same interests always produce the same result
+- Interests are matched ignoring case and extra spaces
+- Paths with a score of zero are hidden
+- Opportunities past their deadline are hidden, and ones with no deadline are kept
+- Opportunities are ranked by score, then nearest deadline, then title
+
+Run them with:
 ## Roadmap
 
 - Admin screens to manage career paths and scoring rules
-- Automated tests for the recommendation logic and the main user flows
+- Automated tests for the main user flows (the recommendation logic is already covered)
 - Reminders before opportunity deadlines
 - Arabic language support
 - Screenshots and a short demo video in this README
