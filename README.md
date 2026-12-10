@@ -6,11 +6,7 @@
 
 ## Preview
 
-<img src="docs/screenshots/home-desktop.png" alt="Pathfinder home page" width="640">
-
-<img src="docs/screenshots/home-mobile.png" alt="Home page on a phone" width="180"> <img src="docs/screenshots/careers-mobile.png" alt="Careers page on a phone" width="180"> <img src="docs/screenshots/opportunities-mobile.png" alt="Opportunities page on a phone" width="180">
-
-PASTE_LINK_HERE
+![Walkthrough](docs/demo.gif)
 
 ## What students can do
 
