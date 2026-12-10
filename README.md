@@ -137,10 +137,14 @@ The recommendation logic is covered by automated tests (Vitest) in `lib/recommen
 - Opportunities are ranked by score, then nearest deadline, then title
 
 Run them with:
+
+```bash
+npm test
+```
+
 ## Roadmap
 
 - Admin screens to manage career paths and scoring rules
 - Automated tests for the main user flows (the recommendation logic is already covered)
 - Reminders before opportunity deadlines
 - Arabic language support
-- Screenshots and a short demo video in this README
