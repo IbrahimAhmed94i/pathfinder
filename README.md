@@ -1,5 +1,7 @@
 # Pathfinder
 
+[![CI](https://github.com/IbrahimAhmed94i/pathfinder/actions/workflows/ci.yml/badge.svg)](https://github.com/IbrahimAhmed94i/pathfinder/actions/workflows/ci.yml)
+
 **Find your path in STEM.** Pathfinder matches students with careers, internships, scholarships and competitions in science, technology, engineering and math, using clear rules that anyone can read and explain. No black box.
 
 **Live demo:** https://pathfinder-sable-eight.vercel.app
@@ -148,3 +150,7 @@ npm test
 - Automated tests for the main user flows (the recommendation logic is already covered)
 - Reminders before opportunity deadlines
 - Arabic language support
+
+## Author
+
+Built by Ibrahim Ahmed Ibrahim Eissa · [LinkedIn](https://www.linkedin.com/in/ibrahim-ahmed-a277a337b/)
